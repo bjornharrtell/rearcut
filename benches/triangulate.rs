@@ -9,13 +9,14 @@
 //!           compiler, invoked via `cc` in build.rs)
 //! HTML report: `target/criterion/report/index.html`
 
-use criterion::{BenchmarkId, Criterion, Throughput, black_box, criterion_group, criterion_main};
+use criterion::{BenchmarkId, Criterion, Throughput, criterion_group, criterion_main};
 use earcut::Earcut as GeorustEarcut;
 use lyon::math::point;
 use lyon::path::Path;
 use lyon::tessellation::{BuffersBuilder, FillOptions, FillTessellator, FillVertex, VertexBuffers};
 use serde::Deserialize;
 use std::fs;
+use std::hint::black_box;
 use std::path::Path as FsPath;
 
 #[cfg(feature = "earcut-hpp")]
